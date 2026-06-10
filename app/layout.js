@@ -1,5 +1,6 @@
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 // Police des gros titres. Pour changer : remplace Playfair_Display par
 // Cormorant_Garamond, Fraunces, ou Libre_Baskerville (memes options serif classiques).
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
         <div className="bg-animated" />
         <div className="bg-lines" />
         {children}
+        <Analytics/>
       </body>
     </html>
   );
