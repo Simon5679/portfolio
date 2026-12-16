@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { showreelVimeoId } from "../data/projects";
+import { showreelVimeoId, projects, latest } from "../data/projects";
+import AmbientGlow from "./AmbientGlow";
+
+const glowIds = [...latest.filter((v) => v.format !== "vertical"), ...projects].slice(0, 10).map((p) => p.youtubeId);
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 
@@ -33,7 +36,9 @@ export default function Showreel() {
       <div className="container">
         <Reveal>
           <SectionTitle track="V1" note="Edit · Colour · Sound" title="Showreel" />
-          <div style={{ aspectRatio: "16 / 9", background: "#000", border: "1px solid #232323" }}>
+          <div className="glow-wrap">
+          <AmbientGlow ids={glowIds} />
+          <div style={{ position: "relative", zIndex: 1, aspectRatio: "16 / 9", background: "#000", border: "1px solid #232323" }}>
             <iframe
               key={round}
               ref={ref}
@@ -43,6 +48,7 @@ export default function Showreel() {
               allowFullScreen
               title="Showreel"
             />
+          </div>
           </div>
         </Reveal>
       </div>

@@ -32,7 +32,10 @@ export default function VideoCard({ video, index, onOpen, aspect = "16 / 9", com
       }}
       onMouseLeave={() => setPos(null)}
     >
-      <div className="card-media" style={{ aspectRatio: aspect }}>
+      <div className="glow-wrap" style={{ aspectRatio: aspect }}>
+      {/* halo coloré qui reprend l'image */}
+      <img className="card-glow" src={`https://i.ytimg.com/vi/${video.youtubeId}/mqdefault.jpg`} alt="" aria-hidden="true" loading="lazy" />
+      <div className="card-media" style={{ aspectRatio: aspect, position: "relative", zIndex: 1 }}>
         {/* préchargement des images de scrub */}
         {list.slice(1).map((s) => <link key={s} rel="prefetch" href={s} />)}
         <img
@@ -43,6 +46,7 @@ export default function VideoCard({ video, index, onOpen, aspect = "16 / 9", com
         />
         <span className="scrub-tc mono">{pos === null ? "" : `CLIP ${String(index).padStart(2, "0")} · ${Math.round(pos * 100)}%`}</span>
         <span className="scrub"><b style={{ width: `${(pos ?? 0) * 100}%` }} /></span>
+      </div>
       </div>
       <div className="flex items-start justify-between" style={{ gap: "12px", marginTop: "14px" }}>
         <div>
