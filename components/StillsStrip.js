@@ -1,17 +1,20 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 
 const SPEED = 0.6; // vitesse du défilement automatique (pixels par image)
 
 // Planche contact qui défile toute seule en boucle.
-// - pause au survol / au toucher
-// - flèches ← → pour avancer d'un coup
-// - on peut aussi la faire glisser à la souris ou au doigt
-// - clic = photo en grand (flèches du clavier pour naviguer)
+// - flèches ← → (boutons ou clavier) : photo par photo
+// - barre en dessous : un repère par photo, clic pour y aller
+// - pause au survol / au toucher, glisser à la souris ou au doigt
+// - clic sur une photo = en grand
 export default function StillsStrip({ photos }) {
   const [open, setOpen] = useState(null);
+  const [current, setCurrent] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const sectionRef = useRef(null);
   const rowRef = useRef(null);
   const paused = useRef(false);
   const resumeTimer = useRef(null);
@@ -19,13 +22,17 @@ export default function StillsStrip({ photos }) {
   const n = photos.length;
   const loop = [...photos, ...photos]; // doublé pour une boucle sans fin
 
-  // Défilement automatique
+  const items = () => Array.from(rowRef.current?.querySelectorAll(".still") || []);
+  const padLeft = () => parseFloat(getComputedStyle(rowRef.current).paddingLeft) || 0;
+
+  // Défilement automatique + suivi de la photo en cours
   useEffect(() => {
     const el = rowRef.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf;
     let pos = el.scrollLeft;
+    let frame = 0;
     const tick = () => {
       const half = el.scrollWidth / 2;
       if (!paused.current && open === null && !reduce) {
@@ -35,12 +42,20 @@ export default function StillsStrip({ photos }) {
         pos = el.scrollLeft;
       }
       if (el.scrollLeft >= half) { el.scrollLeft -= half; pos = el.scrollLeft; }
-      if (el.scrollLeft <= 0 && pos < 0) { el.scrollLeft += half; pos = el.scrollLeft; }
+      if (++frame % 6 === 0) {
+        const p = el.scrollLeft % half;
+        setProgress(half ? p / half : 0);
+        const its = items();
+        const pl = padLeft();
+        let idx = 0;
+        for (let i = 0; i < n; i++) if (its[i] && its[i].offsetLeft - pl <= p + 4) idx = i;
+        setCurrent(idx);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [open]);
+  }, [open, n]);
 
   const pauseFor = (ms) => {
     paused.current = true;
@@ -48,15 +63,53 @@ export default function StillsStrip({ photos }) {
     resumeTimer.current = setTimeout(() => { paused.current = false; }, ms);
   };
 
-  const nudge = (dir) => {
+  // Aller à la photo i (0 … n-1)
+  const goTo = useCallback((i) => {
     const el = rowRef.current;
     if (!el) return;
-    pauseFor(2500);
-    if (dir < 0 && el.scrollLeft < el.clientWidth) el.scrollLeft += el.scrollWidth / 2;
-    el.scrollBy({ left: dir * el.clientWidth * 0.6, behavior: "smooth" });
-  };
+    pauseFor(3500);
+    const half = el.scrollWidth / 2;
+    const its = items();
+    const target = ((i % n) + n) % n;
+    let left = its[target].offsetLeft - padLeft();
+    // reste dans la même « copie » pour un défilement fluide
+    if (el.scrollLeft >= half - 2 && left < half) left += half;
+    el.scrollTo({ left, behavior: "smooth" });
+    setCurrent(target);
+  }, [n]);
 
-  // Lightbox : clavier
+  const step = useCallback((dir) => {
+    const el = rowRef.current;
+    if (!el) return;
+    const its = items();
+    const pl = padLeft();
+    const pos = el.scrollLeft;
+    // trouve la photo juste avant / après la position actuelle (sur les deux copies)
+    const lefts = its.map((it) => it.offsetLeft - pl);
+    let left;
+    if (dir > 0) left = lefts.find((l) => l > pos + 4);
+    else left = [...lefts].reverse().find((l) => l < pos - 4);
+    if (left === undefined) left = dir > 0 ? lefts[n] : lefts[n - 1];
+    if (dir < 0 && pos < 4) { el.scrollLeft = lefts[n]; left = lefts[n - 1]; }
+    pauseFor(3500);
+    el.scrollTo({ left, behavior: "smooth" });
+  }, [n]);
+
+  // Flèches du clavier quand la section est à l'écran (et pas de photo ouverte)
+  useEffect(() => {
+    const onKey = (e) => {
+      if (open !== null) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const r = sectionRef.current?.getBoundingClientRect();
+      if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, step]);
+
+  // Photo en grand : clavier
   useEffect(() => {
     if (open === null) return;
     const onKey = (e) => {
@@ -70,7 +123,7 @@ export default function StillsStrip({ photos }) {
   }, [open, n]);
 
   return (
-    <section id="stills" style={{ paddingTop: "90px", paddingBottom: "60px", scrollMarginTop: "40px" }}>
+    <section ref={sectionRef} id="stills" style={{ paddingTop: "90px", paddingBottom: "60px", scrollMarginTop: "40px" }}>
       <div className="container">
         <Reveal>
           <SectionTitle
@@ -78,9 +131,12 @@ export default function StillsStrip({ photos }) {
             note="Events · Portraits · Shoots"
             title="Stills"
             right={
-              <span className="flex" style={{ gap: "8px" }}>
-                <button className="stills-arrow" onClick={() => nudge(-1)} aria-label="Previous photos">←</button>
-                <button className="stills-arrow" onClick={() => nudge(1)} aria-label="Next photos">→</button>
+              <span className="flex items-center" style={{ gap: "8px" }}>
+                <span className="mono muted" style={{ marginRight: "8px" }}>
+                  {String(current + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+                </span>
+                <button className="stills-arrow" onClick={() => step(-1)} aria-label="Previous photo">←</button>
+                <button className="stills-arrow" onClick={() => step(1)} aria-label="Next photo">→</button>
               </span>
             }
           />
@@ -93,7 +149,7 @@ export default function StillsStrip({ photos }) {
         onMouseEnter={() => { paused.current = true; clearTimeout(resumeTimer.current); }}
         onMouseLeave={() => { paused.current = false; drag.current.down = false; }}
         onTouchStart={() => { paused.current = true; clearTimeout(resumeTimer.current); }}
-        onTouchEnd={() => pauseFor(2500)}
+        onTouchEnd={() => pauseFor(3000)}
         onMouseDown={(e) => { drag.current = { down: true, x: e.clientX, left: rowRef.current.scrollLeft, moved: false }; }}
         onMouseMove={(e) => {
           const d = drag.current;
@@ -118,6 +174,21 @@ export default function StillsStrip({ photos }) {
             <span className="mono still-n">{String((i % n) + 1).padStart(2, "0")}</span>
           </button>
         ))}
+      </div>
+
+      {/* Barre : un repère par photo + tête de lecture */}
+      <div className="container">
+        <div className="stills-bar" role="group" aria-label="Choose a photo">
+          {photos.map((_, i) => (
+            <button
+              key={i}
+              className={`stills-seg ${i === current ? "is-active" : ""}`}
+              onClick={() => goTo(i)}
+              aria-label={`Go to photo ${i + 1}`}
+            />
+          ))}
+          <span className="stills-head" style={{ left: `${progress * 100}%` }} aria-hidden="true" />
+        </div>
       </div>
 
       {open !== null && (

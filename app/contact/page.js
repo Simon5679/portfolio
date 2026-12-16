@@ -16,7 +16,7 @@ export default function ContactPage() {
         <div className="container">
           <h1 className="display hero-name">
             <span className="hero-line"><span>Say</span></span>
-            <span className="hero-line"><span className="text-outline">hello</span><span className="accent">.</span></span>
+            <span className="hero-line"><span><span className="text-outline">hello</span><span className="accent">.</span></span></span>
           </h1>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between" style={{ gap: "28px", marginTop: "40px" }}>
             <div className="flex flex-col text-2xl md:text-4xl" style={{ gap: "8px", fontWeight: 500 }}>
@@ -27,7 +27,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      <Footer />
+      <Footer cta={false} />
     </main>
   );
 }

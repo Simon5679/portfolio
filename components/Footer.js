@@ -1,11 +1,11 @@
 import { contact } from "../data/projects";
 import ContactIcons from "./ContactIcons";
 
-export default function Footer() {
+export default function Footer({ cta = true }) {
   return (
     <footer style={{ marginTop: "80px", borderTop: "1px solid #232323" }}>
-      <div className="container" style={{ paddingTop: "70px", paddingBottom: "60px" }}>
-        <p className="mono muted" style={{ marginBottom: "20px" }}>● Have a project in mind?</p>
+      {cta && <div className="container" style={{ paddingTop: "70px", paddingBottom: "60px" }}>
+        <p className="cta-kicker"><span className="rec-dot" /> Have a project in mind?</p>
         <a href={`mailto:${contact.email}`} className="display big-cta" data-cursor="MAIL">
           Let&apos;s cut<br /><span className="text-outline">something</span><span className="accent">.</span>
         </a>
@@ -16,8 +16,8 @@ export default function Footer() {
           </div>
           <ContactIcons size={20} gap="gap-6" />
         </div>
-      </div>
-      <div className="container mono muted flex justify-between" style={{ paddingBottom: "28px" }}>
+      </div>}
+      <div className="container mono muted flex justify-between" style={{ paddingTop: cta ? 0 : "28px", paddingBottom: "28px" }}>
         <span>© {new Date().getFullYear()} Simon Guillou</span>
         <span>Oslo, Norway</span>
       </div>

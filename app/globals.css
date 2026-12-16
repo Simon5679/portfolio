@@ -85,7 +85,7 @@ body {
 
 .hero-name { font-size: clamp(84px, 19vw, 300px); }
 @media (min-width: 1024px) { .hero-name { font-size: min(15.5vw, 34vh); } }
-.hero-name span { display: block; }
+.hero-name > span { display: block; }
 .hero-line { overflow: hidden; }
 .hero-line > span { display: block; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
 .hero-line:nth-child(2) > span { animation-delay: 0.12s; }
@@ -312,3 +312,18 @@ html, body { overflow-x: clip; }
   .hero-name { font-size: min(15vw, 26vh); }
   .hero { padding-top: 150px; }
 }
+
+/* Stills : barre de navigation photo par photo */
+.stills-row { position: relative; }
+.stills-bar { position: relative; display: flex; gap: 4px; margin-top: 22px; height: 18px; align-items: center; }
+.stills-seg { flex: 1; height: 4px; background: #2b2b2b; border: 0; cursor: pointer; padding: 0; transition: background 0.2s, height 0.2s; }
+.stills-seg:hover { background: #5a5a5a; height: 8px; }
+.stills-seg.is-active { background: var(--text); }
+.stills-head { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--accent); pointer-events: none; }
+
+/* Footer : sur-titre lisible au-dessus du gros texte */
+.cta-kicker {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 26px;
+  font-size: clamp(22px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.01em; color: var(--text);
+}
+.cta-kicker .rec-dot { width: 12px; height: 12px; }
