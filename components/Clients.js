@@ -1,41 +1,37 @@
 import { clients } from "../data/projects";
 
-// « Worked with » façon générique d'affiche de cinéma (billing block) :
-// les marques sont le casting, Simon l'équipe technique. Tout est fixe.
-const crew = [
-  ["Edited by", "Simon Guillou"],
-  ["Director of photography", "Simon Guillou"],
-  ["Colourist", "Simon Guillou"],
-  ["Sound", "Simon Guillou"],
-];
+// « Worked with » présenté comme une vraie affiche de cinéma :
+// fond photo sombre, titre au centre, générique (billing block) en bas.
+const roles = ["Edited", "Photographed", "Colour graded"];
 
 export default function Clients() {
   return (
-    <section style={{ paddingTop: "110px", paddingBottom: "40px" }}>
+    <section style={{ paddingTop: "50px", paddingBottom: "30px" }}>
       <div className="container">
-        <div className="poster">
-          <p className="poster-title">Worked with</p>
+        <div className="movie-poster">
+          <div className="mp-bg" aria-hidden="true" />
 
-          <p className="poster-small">A Simon Guillou production</p>
-          <p className="poster-small" style={{ marginTop: "18px" }}>Starring</p>
+          <p className="mp-top">A Simon Guillou production</p>
 
-          <p className="poster-cast">
-            {clients.map((c, i) => (
-              <span key={c}>
-                {i === clients.length - 1 && <span className="poster-and">and </span>}
-                <span className="poster-name">{c}</span>
-                {i < clients.length - 2 && <span className="poster-dot" aria-hidden="true"> · </span>}{i === clients.length - 2 && " "}
-              </span>
-            ))}
-          </p>
+          <div className="mp-center">
+            <p className="mp-tagline">One editor. Many stories.</p>
+            <h2 className="display mp-title">Worked<br />with<span className="sq-dot" aria-hidden="true" /></h2>
+          </div>
 
-          <div className="poster-crew">
-            {crew.map(([role, name]) => (
-              <span key={role} className="poster-credit">
-                <span className="poster-role">{role}</span>
-                <span className="poster-crew-name">{name}</span>
-              </span>
-            ))}
+          <div className="mp-billing">
+            <p className="mp-label">Starring</p>
+            <p className="mp-cast">
+              {clients.map((c, i) => (
+                <span key={c} className={`mp-name ${c.length > 20 ? "is-long" : ""}`}>
+                  {i === clients.length - 1 && <span className="mp-and">and </span>}
+                  {c}
+                </span>
+              ))}
+            </p>
+            <div className="mp-crew">
+              <p className="mp-role">{roles.join(" · ")} by</p>
+              <p className="mp-crew-name">Simon Guillou</p>
+            </div>
           </div>
         </div>
       </div>

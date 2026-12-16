@@ -9,8 +9,8 @@ export default function Navbar() {
           SG<span className="accent">●</span>
         </Link>
         <div className="hidden md:flex items-center mono" style={{ gap: "34px" }}>
-          <a href="/#showreel" className="hover:text-[#ff3d1f] transition">Showreel</a>
           <a href="/#latest" className="hover:text-[#ff3d1f] transition">Latest</a>
+          <a href="/#showreel" className="hover:text-[#ff3d1f] transition">Showreel</a>
           <a href="/#work" className="hover:text-[#ff3d1f] transition">Work</a>
           <a href="/#stills" className="hover:text-[#ff3d1f] transition">Stills</a>
           <a href="/#about" className="hover:text-[#ff3d1f] transition">About</a>

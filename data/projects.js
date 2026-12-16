@@ -45,7 +45,7 @@ export const projects = [
 // Noms affichés dans la bande « clients »
 export const clients = [
   "BMW", "Mercedes", "NAV", "JYSK", "Statens vegvesen", "Systima",
-  "Anita Systems", "USN", "Auchan", "Bonne Maman", "Sarenza", "Mamie Nova",
+  "Anita Systems", "University of South-Eastern Norway", "Auchan", "Bonne Maman", "Sarenza", "Mamie Nova",
 ];
 
 // Showreel hébergé sur Vimeo

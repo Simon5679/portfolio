@@ -2,6 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
+import { PrintCard, pieces } from "./PrintFlip";
+
+const PRINT_AFTER = Infinity; // les menus 3D arrivent après toutes les photos
 
 const SPEED = 0.6; // vitesse du défilement automatique (pixels par image)
 
@@ -13,14 +16,20 @@ const SPEED = 0.6; // vitesse du défilement automatique (pixels par image)
 export default function StillsStrip({ photos }) {
   const [open, setOpen] = useState(null);
   const [current, setCurrent] = useState(0);
-  const [progress, setProgress] = useState(0);
   const sectionRef = useRef(null);
   const rowRef = useRef(null);
   const paused = useRef(false);
   const resumeTimer = useRef(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
-  const n = photos.length;
-  const loop = [...photos, ...photos]; // doublé pour une boucle sans fin
+  // Photos + menus 3D mélangés dans la même bande
+  const list = [
+    ...photos.slice(0, PRINT_AFTER).map((src, k) => ({ kind: "photo", src, k })),
+    ...pieces.map((p, j) => ({ kind: "print", p, j })),
+    ...photos.slice(PRINT_AFTER).map((src, k) => ({ kind: "photo", src, k: k + PRINT_AFTER })),
+  ];
+  const n = list.length;
+  const nP = photos.length; // pour la vue en grand (photos seulement)
+  const loop = [...list, ...list]; // doublé pour une boucle sans fin
 
   const items = () => Array.from(rowRef.current?.querySelectorAll(".still") || []);
   const padLeft = () => parseFloat(getComputedStyle(rowRef.current).paddingLeft) || 0;
@@ -44,7 +53,6 @@ export default function StillsStrip({ photos }) {
       if (el.scrollLeft >= half) { el.scrollLeft -= half; pos = el.scrollLeft; }
       if (++frame % 6 === 0) {
         const p = el.scrollLeft % half;
-        setProgress(half ? p / half : 0);
         const its = items();
         const pl = padLeft();
         let idx = 0;
@@ -114,13 +122,13 @@ export default function StillsStrip({ photos }) {
     if (open === null) return;
     const onKey = (e) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") setOpen((i) => (i + 1) % n);
-      if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + n) % n);
+      if (e.key === "ArrowRight") setOpen((i) => (i + 1) % nP);
+      if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + nP) % nP);
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [open, n]);
+  }, [open, nP]);
 
   return (
     <section ref={sectionRef} id="stills" style={{ paddingTop: "90px", paddingBottom: "60px", scrollMarginTop: "40px" }}>
@@ -128,17 +136,8 @@ export default function StillsStrip({ photos }) {
         <Reveal>
           <SectionTitle
             track="P1"
-            note="Events · Portraits · Shoots"
+            note="Events · Portraits · Print"
             title="Stills"
-            right={
-              <span className="flex items-center" style={{ gap: "8px" }}>
-                <span className="mono muted" style={{ marginRight: "8px" }}>
-                  {String(current + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-                </span>
-                <button className="stills-arrow" onClick={() => step(-1)} aria-label="Previous photo">←</button>
-                <button className="stills-arrow" onClick={() => step(1)} aria-label="Next photo">→</button>
-              </span>
-            }
           />
         </Reveal>
       </div>
@@ -160,34 +159,54 @@ export default function StillsStrip({ photos }) {
         }}
         onMouseUp={() => { drag.current.down = false; }}
       >
-        {loop.map((src, i) => (
-          <button
-            key={i}
-            className="still"
-            onClick={() => { if (!drag.current.moved) setOpen(i % n); }}
-            data-cursor="VIEW"
-            aria-label={`Open photo ${(i % n) + 1}`}
-            aria-hidden={i >= n ? "true" : undefined}
-            tabIndex={i >= n ? -1 : 0}
-          >
-            <img src={src} alt="" loading={i < 6 ? "eager" : "lazy"} draggable={false} />
-            <span className="mono still-n">{String((i % n) + 1).padStart(2, "0")}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Barre : un repère par photo + tête de lecture */}
-      <div className="container">
-        <div className="stills-bar" role="group" aria-label="Choose a photo">
-          {photos.map((_, i) => (
+        {loop.map((it, i) => {
+          const dup = i >= n;
+          const num = String((i % n) + 1).padStart(2, "0");
+          if (it.kind === "print") {
+            return (
+              <div key={i} className="still still-print" aria-hidden={dup ? "true" : undefined}>
+                <PrintCard p={it.p} i={it.j} hidden={dup} canFlip={() => !drag.current.moved} />
+                <span className="mono still-n">{num}</span>
+                <span className="mono still-cap">{it.p.label} · {it.p.size}</span>
+              </div>
+            );
+          }
+          return (
             <button
               key={i}
-              className={`stills-seg ${i === current ? "is-active" : ""}`}
-              onClick={() => goTo(i)}
-              aria-label={`Go to photo ${i + 1}`}
-            />
-          ))}
-          <span className="stills-head" style={{ left: `${progress * 100}%` }} aria-hidden="true" />
+              className="still"
+              onClick={() => { if (!drag.current.moved) setOpen(it.k); }}
+              aria-label={`Open photo ${(i % n) + 1}`}
+              aria-hidden={dup ? "true" : undefined}
+              tabIndex={dup ? -1 : 0}
+            >
+              <img src={it.src} alt="" loading={i < 6 ? "eager" : "lazy"} draggable={false} />
+              <span className="mono still-n">{num}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Barre : un repère par photo, compteur et flèches juste sous les photos */}
+      <div className="container">
+        <div className="stills-nav">
+          <div className="stills-bar" role="group" aria-label="Choose a photo">
+            {list.map((_, i) => (
+              <button
+                key={i}
+                className={`stills-seg ${i === current ? "is-active" : ""}`}
+                onClick={() => goTo(i)}
+                aria-label={`Go to photo ${i + 1}`}
+              />
+            ))}
+          </div>
+          <span className="mono muted stills-count">
+            {String(current + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+          </span>
+          <span className="flex" style={{ gap: "8px" }}>
+            <button className="stills-arrow" onClick={() => step(-1)} aria-label="Previous photo">←</button>
+            <button className="stills-arrow" onClick={() => step(1)} aria-label="Next photo">→</button>
+          </span>
         </div>
       </div>
 
@@ -195,10 +214,10 @@ export default function StillsStrip({ photos }) {
         <div className="fixed inset-0 z-[60] flex items-center justify-center fade-in" style={{ background: "rgba(5,5,5,0.96)", padding: "24px" }} onClick={() => setOpen(null)}>
           <img src={photos[open]} alt="" style={{ maxWidth: "100%", maxHeight: "86vh", objectFit: "contain" }} onClick={(e) => e.stopPropagation()} />
           <div className="mono flex items-center justify-between" style={{ position: "absolute", left: "24px", right: "24px", bottom: "20px" }}>
-            <span className="muted">{String(open + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+            <span className="muted">{String(open + 1).padStart(2, "0")} / {String(nP).padStart(2, "0")}</span>
             <span className="flex" style={{ gap: "24px" }}>
-              <button onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + n) % n); }} className="hover:text-[#ff3d1f]">← Prev</button>
-              <button onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % n); }} className="hover:text-[#ff3d1f]">Next →</button>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + nP) % nP); }} className="hover:text-[#ff3d1f]">← Prev</button>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % nP); }} className="hover:text-[#ff3d1f]">Next →</button>
               <button onClick={() => setOpen(null)} className="muted hover:text-white">✕ Close</button>
             </span>
           </div>
