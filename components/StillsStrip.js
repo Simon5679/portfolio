@@ -167,7 +167,6 @@ export default function StillsStrip({ photos }) {
               <div key={i} className="still still-print" aria-hidden={dup ? "true" : undefined}>
                 <PrintCard p={it.p} i={it.j} hidden={dup} canFlip={() => !drag.current.moved} />
                 <span className="mono still-n">{num}</span>
-                <span className="mono still-cap">{it.p.label} · {it.p.size}</span>
               </div>
             );
           }

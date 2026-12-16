@@ -44,7 +44,7 @@ export const projects = [
 
 // Noms affichés dans la bande « clients »
 export const clients = [
-  "BMW", "Trinity Films", "Oyat", "PFG", "Urgo", "NAV", "JYSK", "Statens vegvesen", "Systima",
+  "BMW", "Trinity Films", "Oyat", "PFG", "Urgo", "Europcar", "NAV", "JYSK", "Statens vegvesen", "Systima",
   "Anita Systems", "University of South-Eastern Norway", "Auchan", "Bonne Maman", "Sarenza", "Mamie Nova",
 ];
 
