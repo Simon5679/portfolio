@@ -13,9 +13,9 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
+      <Latest />
       <Clients />
       <Showreel />
-      <Latest />
       <Gallery />
       <Stills />
       <About />

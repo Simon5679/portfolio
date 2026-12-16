@@ -1,7 +1,6 @@
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import Cursor from "../components/Cursor";
 import AmbientGlow from "../components/AmbientGlow";
 import { projects, latest } from "../data/projects";
 
@@ -37,7 +36,6 @@ export default function RootLayout({ children }) {
         <AmbientGlow ids={glowIds} every={5000} className="site-glow" />
         <div className="bg-grain" />
         {children}
-        <Cursor />
         <Analytics />
       </body>
     </html>

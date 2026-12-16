@@ -1,5 +1,4 @@
 import { projects, latest } from "../data/projects";
-import Timecode from "./Timecode";
 import WordSwap from "./WordSwap";
 
 const strip = [...latest.filter((v) => v.format !== "vertical"), ...projects];
@@ -13,7 +12,6 @@ export default function Hero() {
         <div className="viewfinder" aria-hidden="true">
           <i /><i /><i /><i />
           <div className="vf-label vf-tl mono"><span className="rec-dot" /> REC</div>
-          <div className="vf-label vf-tr mono"><Timecode /></div>
           <div className="vf-label vf-bl mono muted hidden md:flex">Oslo · 59.91°N 10.75°E</div>
           <div className="vf-label vf-br mono muted hidden md:flex">4K · 25 FPS</div>
         </div>
