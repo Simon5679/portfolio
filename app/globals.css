@@ -357,3 +357,44 @@ html, body { overflow-x: clip; }
 .ambient.site-glow { position: fixed; inset: -10%; z-index: -1; }
 .ambient.site-glow img { filter: blur(110px) saturate(1.7); }
 .ambient.site-glow img.is-on { opacity: 0.28; }
+
+/* =========================================================
+   WORKED WITH : générique d'affiche de film (billing block)
+   ========================================================= */
+.poster {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 0 44px;
+}
+.poster-small {
+  font-family: var(--font-display), Impact, sans-serif;
+  text-transform: uppercase; letter-spacing: 0.32em;
+  font-size: clamp(12px, 1.1vw, 15px); color: var(--muted);
+}
+.poster-cast {
+  font-family: var(--font-display), Impact, sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(30px, 4.6vw, 68px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  max-width: 1180px; margin: 14px auto 0;
+  text-wrap: balance;
+}
+.poster-name { white-space: nowrap; transition: color 0.25s; }
+.poster-name:hover { color: var(--accent); }
+.poster-dot { color: var(--accent); }
+.poster-and { font-size: 0.42em; letter-spacing: 0.25em; color: var(--muted); vertical-align: middle; }
+.poster-crew {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px 34px; margin-top: 34px;
+}
+.poster-credit { display: inline-flex; align-items: baseline; gap: 10px; }
+.poster-role {
+  font-family: var(--font-mono), monospace; text-transform: uppercase;
+  font-size: 10px; letter-spacing: 0.14em; color: var(--muted);
+}
+.poster-crew-name {
+  font-family: var(--font-display), Impact, sans-serif; text-transform: uppercase;
+  font-size: clamp(16px, 1.5vw, 22px); letter-spacing: 0.06em;
+}
