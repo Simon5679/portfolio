@@ -20,8 +20,8 @@ export default function ContactPage() {
           </h1>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between" style={{ gap: "28px", marginTop: "40px" }}>
             <div className="flex flex-col text-2xl md:text-4xl" style={{ gap: "8px", fontWeight: 500 }}>
-              <a href={`mailto:${contact.email}`} className="hover:text-[#ff3d1f] transition">{contact.email}</a>
-              <a href={`tel:${contact.phone}`} className="hover:text-[#ff3d1f] transition">{contact.phoneDisplay}</a>
+              <a href={`mailto:${contact.email}`} className="hover:text-[#7c3aed] transition">{contact.email}</a>
+              <a href={`tel:${contact.phone}`} className="hover:text-[#7c3aed] transition">{contact.phoneDisplay}</a>
             </div>
             <ContactIcons size={30} gap="gap-8" />
           </div>

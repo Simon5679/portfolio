@@ -3,7 +3,7 @@ import { contact } from "../data/projects";
 // Icônes SVG inline (logos, sans texte). size = taille en px.
 export default function ContactIcons({ size = 22, gap = "gap-5" }) {
   const cls =
-    "text-[#efece6] hover:text-[#ff3d1f] transition";
+    "text-[#efece6] hover:text-[#7c3aed] transition";
   return (
     <div className={`flex items-center ${gap}`}>
       {/* LinkedIn */}

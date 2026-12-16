@@ -1,38 +1,27 @@
 import { clients } from "../data/projects";
 
-// « Worked with » présenté comme une vraie affiche de cinéma :
-// fond photo sombre, titre au centre, générique (billing block) en bas.
-const roles = ["Edited", "Photographed", "Colour graded"];
+// « Worked with » façon affiche de line-up de festival :
+// fond dégradé violet, noms des marques dans des étiquettes.
+const styles = ["lu-light", "lu-dark", "lu-violet"];
+const tilts = [-1.2, 0.8, -0.6, 1.1, -0.9, 0.5];
 
 export default function Clients() {
   return (
     <section style={{ paddingTop: "50px", paddingBottom: "30px" }}>
       <div className="container">
-        <div className="movie-poster">
-          <div className="mp-bg" aria-hidden="true" />
+        <div className="lineup">
+          <h2 className="display lu-title">Worked with<span className="sq-dot lu-dot" aria-hidden="true" /></h2>
 
-          <p className="mp-top">A Simon Guillou production</p>
+          <p className="lu-intro">Featuring work for the likes of…</p>
+          <ul className="lu-tags">
+            {clients.map((c, i) => (
+              <li key={c} className={`lu-tag ${styles[i % 3]}`} style={{ transform: `rotate(${tilts[i % tilts.length]}deg)` }}>
+                {c}
+              </li>
+            ))}
+            <li className="lu-tag lu-more" style={{ transform: "rotate(0.7deg)" }}>& more to be announced…</li>
+          </ul>
 
-          <div className="mp-center">
-            <p className="mp-tagline">One editor. Many stories.</p>
-            <h2 className="display mp-title">Worked<br />with<span className="sq-dot" aria-hidden="true" /></h2>
-          </div>
-
-          <div className="mp-billing">
-            <p className="mp-label">Starring</p>
-            <p className="mp-cast">
-              {clients.map((c, i) => (
-                <span key={c} className={`mp-name ${c.length > 20 ? "is-long" : ""}`}>
-                  {i === clients.length - 1 && <span className="mp-and">and </span>}
-                  {c}
-                </span>
-              ))}
-            </p>
-            <div className="mp-crew">
-              <p className="mp-role">{roles.join(" · ")} by</p>
-              <p className="mp-crew-name">Simon Guillou</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

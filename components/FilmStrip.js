@@ -23,7 +23,7 @@ export default function FilmStrip({ videos }) {
               >
                 <img src={`https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg`} alt="" draggable={false} />
                 <span className="frame-play" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z" /></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
                 </span>
               </button>
             ))}

@@ -14,9 +14,9 @@
 
 export const latest = [
   { id: "l1", title: "Venteskjerm",            client: "Anita Systems", category: "Corporate",    youtubeId: "sNMkJNrVUF4", format: "wide" },
-  { id: "l2", title: "Er du regnskapsfører?",  client: "Systima",       category: "Social media", youtubeId: "BQPnHCTc0_8", format: "vertical" },
-  { id: "l3", title: "Anita viral",            client: "Anita Systems", category: "Social media", youtubeId: "_sYDCjgdLjs", format: "vertical" },
-  { id: "l4", title: "Anita Kursdag",          client: "Anita Systems", category: "Event",        youtubeId: "M9CkjbMpV84", format: "vertical" },
+  { id: "l2", title: "Are you an accountant?", client: "Systima",       category: "Social media", youtubeId: "BQPnHCTc0_8", format: "vertical" },
+  { id: "l3", title: "Viral social reel",      client: "Anita Systems", category: "Social media", youtubeId: "_sYDCjgdLjs", format: "vertical" },
+  { id: "l4", title: "Anita Course Day",       client: "Anita Systems", category: "Event",        youtubeId: "M9CkjbMpV84", format: "vertical" },
 ];
 
 export const projects = [

@@ -9,12 +9,12 @@ export default function Navbar() {
           SG<span className="accent">●</span>
         </Link>
         <div className="hidden md:flex items-center mono" style={{ gap: "34px" }}>
-          <a href="/#latest" className="hover:text-[#ff3d1f] transition">Latest</a>
-          <a href="/#showreel" className="hover:text-[#ff3d1f] transition">Showreel</a>
-          <a href="/#work" className="hover:text-[#ff3d1f] transition">Work</a>
-          <a href="/#stills" className="hover:text-[#ff3d1f] transition">Stills</a>
-          <a href="/#about" className="hover:text-[#ff3d1f] transition">About</a>
-          <Link href="/contact" className="hover:text-[#ff3d1f] transition">Contact</Link>
+          <a href="/#latest" className="hover:text-[#7c3aed] transition">Latest</a>
+          <a href="/#showreel" className="hover:text-[#7c3aed] transition">Showreel</a>
+          <a href="/#work" className="hover:text-[#7c3aed] transition">Work</a>
+          <a href="/#stills" className="hover:text-[#7c3aed] transition">Stills</a>
+          <a href="/#about" className="hover:text-[#7c3aed] transition">About</a>
+          <Link href="/contact" className="hover:text-[#7c3aed] transition">Contact</Link>
         </div>
         <ContactIcons size={18} gap="gap-5" />
       </div>

@@ -216,8 +216,8 @@ export default function StillsStrip({ photos }) {
           <div className="mono flex items-center justify-between" style={{ position: "absolute", left: "24px", right: "24px", bottom: "20px" }}>
             <span className="muted">{String(open + 1).padStart(2, "0")} / {String(nP).padStart(2, "0")}</span>
             <span className="flex" style={{ gap: "24px" }}>
-              <button onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + nP) % nP); }} className="hover:text-[#ff3d1f]">← Prev</button>
-              <button onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % nP); }} className="hover:text-[#ff3d1f]">Next →</button>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + nP) % nP); }} className="hover:text-[#7c3aed]">← Prev</button>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % nP); }} className="hover:text-[#7c3aed]">Next →</button>
               <button onClick={() => setOpen(null)} className="muted hover:text-white">✕ Close</button>
             </span>
           </div>

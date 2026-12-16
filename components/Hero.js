@@ -43,7 +43,7 @@ export default function Hero() {
               {/* Lien simple vers le showreel */}
               <a href="#showreel" className="reel-link" data-cursor="PLAY">
                 <span className="reel-link-dot" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="#000"><path d="M8 5v14l11-7z" /></svg>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
                 </span>
                 <span>Play showreel</span>
               </a>

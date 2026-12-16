@@ -42,7 +42,7 @@ export default function Showreel() {
             <iframe
               key={round}
               ref={ref}
-              src={`https://player.vimeo.com/video/${showreelVimeoId}?title=0&byline=0&portrait=0&color=ff3d1f&dnt=1&api=1`}
+              src={`https://player.vimeo.com/video/${showreelVimeoId}?title=0&byline=0&portrait=0&color=6d28d9&dnt=1&api=1`}
               style={{ width: "100%", height: "100%", border: 0 }}
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
