@@ -1,8 +1,25 @@
+import { contact } from "../data/projects";
+import ContactIcons from "./ContactIcons";
+
 export default function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid #1f1f23", paddingTop: "50px", paddingBottom: "50px", marginTop: "50px" }}>
-      <div className="container text-center text-[#8a8a93] text-sm">
-        <p>© {new Date().getFullYear()} Simon Guillou. All rights reserved.</p>
+    <footer style={{ marginTop: "80px", borderTop: "1px solid #232323" }}>
+      <div className="container" style={{ paddingTop: "70px", paddingBottom: "60px" }}>
+        <p className="mono muted" style={{ marginBottom: "20px" }}>● Have a project in mind?</p>
+        <a href={`mailto:${contact.email}`} className="display big-cta" data-cursor="MAIL">
+          Let&apos;s cut<br /><span className="text-outline">something</span><span className="accent">.</span>
+        </a>
+        <div className="flex flex-wrap items-center justify-between mono" style={{ gap: "24px", marginTop: "56px" }}>
+          <div className="flex flex-wrap" style={{ gap: "28px" }}>
+            <a href={`mailto:${contact.email}`} className="hover:text-[#ff3d1f] transition" style={{ textTransform: "none" }}>{contact.email}</a>
+            <a href={`tel:${contact.phone}`} className="hover:text-[#ff3d1f] transition">{contact.phoneDisplay}</a>
+          </div>
+          <ContactIcons size={20} gap="gap-6" />
+        </div>
+      </div>
+      <div className="container mono muted flex justify-between" style={{ paddingBottom: "28px" }}>
+        <span>© {new Date().getFullYear()} Simon Guillou</span>
+        <span>Oslo, Norway</span>
       </div>
     </footer>
   );

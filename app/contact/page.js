@@ -9,22 +9,21 @@ export default function ContactPage() {
   return (
     <main>
       <Navbar />
-      <section className="min-h-screen flex flex-col items-center justify-center text-center" style={{ paddingTop: "80px" }}>
-        <div className="container flex flex-col items-center">
-          <p className="text-[#a78bfa] text-sm font-medium tracking-[0.2em] uppercase" style={{ marginBottom: "48px" }}>
-            Get in touch
-          </p>
-          <h1 className="display text-5xl md:text-7xl leading-[1.05] gradient-text" style={{ marginBottom: "64px" }}>
-            Contact
+      <section className="hero">
+        <div className="viewfinder" aria-hidden="true"><i /><i /><i /><i />
+          <div className="vf-label vf-tl mono"><span className="rec-dot" /> Contact</div>
+        </div>
+        <div className="container">
+          <h1 className="display hero-name">
+            <span className="hero-line"><span>Say</span></span>
+            <span className="hero-line"><span className="text-outline">hello</span><span className="accent">.</span></span>
           </h1>
-
-          <div style={{ marginBottom: "64px" }}>
-            <ContactIcons size={32} gap="gap-12" />
-          </div>
-
-          <div className="flex flex-col text-[#8a8a93]" style={{ gap: "16px" }}>
-            <a href={`mailto:${contact.email}`} className="hover:text-white transition">{contact.email}</a>
-            <a href={`tel:${contact.phone}`} className="hover:text-white transition">{contact.phoneDisplay}</a>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between" style={{ gap: "28px", marginTop: "40px" }}>
+            <div className="flex flex-col text-2xl md:text-4xl" style={{ gap: "8px", fontWeight: 500 }}>
+              <a href={`mailto:${contact.email}`} className="hover:text-[#ff3d1f] transition">{contact.email}</a>
+              <a href={`tel:${contact.phone}`} className="hover:text-[#ff3d1f] transition">{contact.phoneDisplay}</a>
+            </div>
+            <ContactIcons size={30} gap="gap-8" />
           </div>
         </div>
       </section>

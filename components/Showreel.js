@@ -1,19 +1,23 @@
 import { showreelVimeoId } from "../data/projects";
+import SectionTitle from "./SectionTitle";
+import Reveal from "./Reveal";
 
 export default function Showreel() {
   return (
-    <section id="showreel" style={{ paddingTop: "40px", paddingBottom: "40px" }}>
+    <section id="showreel" style={{ paddingTop: "90px", paddingBottom: "60px", scrollMarginTop: "40px" }}>
       <div className="container">
-        <h2 className="display text-4xl md:text-6xl leading-[1.3] pb-2 mb-20">Showreel 2025</h2>
-        <div className="rounded-2xl overflow-hidden border border-[#1f1f23] bg-[#111113] aspect-video">
-          <iframe
-            src={`https://player.vimeo.com/video/${showreelVimeoId}?title=0&byline=0&portrait=0`}
-            className="w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            title="Showreel"
-          />
-        </div>
+        <Reveal>
+          <SectionTitle track="V1" note="Edit · Colour · Sound" title="Showreel" />
+          <div style={{ aspectRatio: "16 / 9", background: "#000", border: "1px solid #232323" }}>
+            <iframe
+              src={`https://player.vimeo.com/video/${showreelVimeoId}?title=0&byline=0&portrait=0&color=ff3d1f`}
+              style={{ width: "100%", height: "100%", border: 0 }}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              title="Showreel"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
