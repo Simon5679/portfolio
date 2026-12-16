@@ -1,10 +1,10 @@
 import { projects, latest } from "../data/projects";
 import WordSwap from "./WordSwap";
+import FilmStrip from "./FilmStrip";
 
 const strip = [...latest.filter((v) => v.format !== "vertical"), ...projects];
 
 export default function Hero() {
-  const frames = [...strip, ...strip]; // doublé pour une boucle continue
   return (
     <>
       <section className="hero">
@@ -52,18 +52,8 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Pellicule qui défile */}
-      <div className="filmstrip-wrap" aria-hidden="true">
-        <div className="filmstrip marquee">
-          <div className="marquee-track">
-            {frames.map((p, i) => (
-              <div key={i} className="frame">
-                <img src={`https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg`} alt="" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Pellicule qui défile : chaque image ouvre la vidéo */}
+      <FilmStrip videos={strip} />
     </>
   );
 }

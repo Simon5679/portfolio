@@ -14,7 +14,7 @@ export default function Clients() {
     <section style={{ paddingTop: "110px", paddingBottom: "40px" }}>
       <div className="container">
         <div className="poster">
-          <p className="mono muted" style={{ marginBottom: "22px" }}>Worked with —</p>
+          <p className="poster-title">Worked with</p>
 
           <p className="poster-small">A Simon Guillou production</p>
           <p className="poster-small" style={{ marginTop: "18px" }}>Starring</p>

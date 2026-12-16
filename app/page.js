@@ -7,6 +7,7 @@ import Gallery from "../components/Gallery";
 import Stills from "../components/Stills";
 import About from "../components/About";
 import Footer from "../components/Footer";
+import BackToTop from "../components/BackToTop";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <Stills />
       <About />
       <Footer />
+      <BackToTop />
     </main>
   );
 }
