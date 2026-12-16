@@ -642,3 +642,7 @@ footer { padding-bottom: 64px; }
 .lineup { background: none; box-shadow: none; aspect-ratio: auto; width: 100%; max-width: 760px; padding: 20px 0 10px; gap: 6px; overflow: visible; }
 .lu-tags { max-width: 700px; }
 .lu-more { background: var(--accent); color: #fff; }
+
+/* Work : shorts verticaux (Social media) */
+.social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 14px; }
+@media (min-width: 768px) { .social-grid { grid-template-columns: repeat(4, 1fr); gap: 48px 22px; } }
